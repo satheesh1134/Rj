@@ -1,0 +1,623 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile</title>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1f2937;
+      --accent: #3b82f6;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-soft: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .profile-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-soft);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .profile-info h1 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .profile-info p.role {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .profile-info p.location {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .profile-bio {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      padding: 9px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.55);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    button:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: none;
+      opacity: 0.9;
+    }
+
+    .contact {
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-soft);
+      padding-top: 10px;
+      margin-top: 4px;
+      display: none; /* hidden by default */
+    }
+
+    .contact p {
+      margin-bottom: 4px;
+    }
+
+    .contact span.label {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="avatar">SS</div>
+      <div class="profile-info">
+        <h1>Satheesh</h1>
+        <p class="role">Junior Web Developer</p>
+        <p class="location">Bengaluru, India</p>
+      </div>
+    </div>
+
+    <p class="profile-bio">
+      I’m learning HTML, CSS, JavaScript and React. I like building simple UIs
+      and improving step by step every day.
+    </p>
+
+    <div class="tags">
+      <div class="tag">HTML</div>
+      <div class="tag">CSS</div>
+      <div class="tag">JavaScript</div>
+      <div class="tag">React</div>
+    </div>
+
+    <div class="actions">
+      <button class="primary">Follow</button>
+      <button class="secondary" id="toggleContactBtn">Show contact</button>
+    </div>
+
+    <div class="contact" id="contactBox">
+      <p><span class="label">Email:</span> satheesh@example.com</p>
+      <p><span class="label">GitHub:</span> github.com/satheesh</p>
+    </div>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("toggleContactBtn");
+    const contactBox = document.getElementById("contactBox");
+
+    toggleBtn.addEventListener("click", () => {
+      const isHidden = contactBox.style.display === "none" || contactBox.style.display === "";
+      contactBox.style.display = isHidden ? "block" : "none";
+      toggleBtn.textContent = isHidden ? "Hide contact" : "Show contact";
+    });
+  </script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rashmi Profile</title>
+
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1f2937;
+            --accent: #3b82f6;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --border-soft: #374151;
+            --danger: #fb7185;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                sans-serif;
+            background: radial-gradient(circle at top, #1f2937, #020617);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 20px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border-soft);
+        }
+
+        /* LOGIN CARD */
+        .login-card h2 {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .login-card p.subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: var(--text-muted);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border-soft);
+            background: #020617;
+            color: var(--text-main);
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4);
+        }
+
+        .login-btn {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .error-text {
+            font-size: 12px;
+            color: var(--danger);
+            margin-top: 6px;
+            min-height: 16px;
+        }
+
+        /* PROFILE CARD */
+        .profile-card {
+            display: none;
+            /* hidden until login */
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #22c55e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .profile-info h1 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .profile-info p.role {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 2px;
+        }
+
+        .profile-info p.company {
+            font-size: 13px;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .profile-info p.location {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .profile-bio {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .details {
+            border-radius: 14px;
+            border: 1px solid var(--border-soft);
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-row .label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .detail-row .value {
+            font-size: 13px;
+            text-align: right;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
+            background: rgba(15, 23, 42, 0.7);
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            flex: 1;
+            border-radius: 999px;
+            border: none;
+            padding: 9px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+        }
+
+        button.primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.55);
+        }
+
+        button.secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-soft);
+        }
+
+        button:active {
+            transform: translateY(1px) scale(0.99);
+            box-shadow: none;
+            opacity: 0.9;
+        }
+
+        .contact {
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-soft);
+            padding-top: 10px;
+            margin-top: 4px;
+            display: none;
+            /* hidden by default */
+        }
+
+        .contact p {
+            margin-bottom: 4px;
+        }
+
+        .contact span.label {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .logout {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- LOGIN SCREEN -->
+    <div class="card login-card" id="loginCard">
+        <h2>Welcome</h2>
+        <p class="subtitle">Login to view Rashmi's profile</p>
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <!-- you can change username here -->
+            <input type="text" id="username" placeholder="Enter username (rashmi)" />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <!-- you can change password here -->
+            <input type="password" id="password" placeholder="Enter password (1234)" />
+        </div>
+
+        <button class="primary login-btn" id="loginBtn">Login</button>
+
+        <div class="error-text" id="loginError"></div>
+    </div>
+
+    <!-- PROFILE SCREEN -->
+    <div class="card profile-card" id="profileCard">
+        <div class="profile-header">
+            <div class="avatar">R</div>
+            <div class="profile-info">
+                <h1>Rashmi</h1>
+                <p class="role">Frontend Developer</p>
+                <p class="company">at BrightTech Solutions</p>
+                <p class="location">Bengaluru, India</p>
+            </div>
+        </div>
+
+        <p class="profile-bio">
+            I’m Rashmi, a frontend developer who enjoys building clean and simple user
+            interfaces using HTML, CSS, JavaScript, and React.
+        </p>
+
+        <div class="details">
+            <div class="detail-row">
+                <span class="label">Company</span>
+                <span class="value">BrightTech Solutions</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Position</span>
+                <span class="value">Frontend Developer</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Experience</span>
+                <span class="value">2+ years</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Education</span>
+                <span class="value">B.E. in Computer Science (2016–2020)</span>
+            </div>
+        </div>
+
+        <div class="tags">
+            <div class="tag">HTML</div>
+            <div class="tag">CSS</div>
+            <div class="tag">JavaScript</div>
+            <div class="tag">React</div>
+            <div class="tag">Responsive UI</div>
+        </div>
+
+        <div class="actions">
+            <button class="primary">Follow</button>
+            <button class="secondary" id="toggleContactBtn">Show contact</button>
+        </div>
+
+        <div class="contact" id="contactBox">
+            <p><span class="label">Email:</span> rashmi@example.com</p>
+            <p><span class="label">LinkedIn:</span> linkedin.com/in/rashmi</p>
+        </div>
+
+        <div class="logout" id="logoutBtn">Log out</div>
+    </div>
+
+    <script>
+        const loginCard = document.getElementById("loginCard");
+        const profileCard = document.getElementById("profileCard");
+
+        const loginBtn = document.getElementById("loginBtn");
+        const usernameInput = document.getElementById("username");
+        const passwordInput = document.getElementById("password");
+        const loginError = document.getElementById("loginError");
+
+        const toggleBtn = document.getElementById("toggleContactBtn");
+        const contactBox = document.getElementById("contactBox");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        // Simple front-end login
+        loginBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+
+            const username = usernameInput.value.trim().toLowerCase();
+            const password = passwordInput.value.trim();
+
+            // Change "rashmi" and "1234" if you want different login
+            if (username === "rashmi" && password === "1234") {
+                loginError.textContent = "";
+                loginCard.style.display = "none";
+                profileCard.style.display = "block";
+            } else {
+                loginError.textContent = "Wrong username or password.";
+            }
+        });
+
+        // Show / hide contact details
+        toggleBtn.addEventListener("click", () => {
+            const isHidden =
+                contactBox.style.display === "none" || contactBox.style.display === "";
+            contactBox.style.display = isHidden ? "block" : "none";
+            toggleBtn.textContent = isHidden ? "Hide contact" : "Show contact";
+        });
+
+        // Logout back to login screen
+        logoutBtn.addEventListener("click", () => {
+            profileCard.style.display = "none";
+            loginCard.style.display = "block";
+            usernameInput.value = "";
+            passwordInput.value = "";
+            contactBox.style.display = "none";
+            toggleBtn.textContent = "Show contact";
+            loginError.textContent = "";
+        });
+    </script>
+</body>
+
+</html>

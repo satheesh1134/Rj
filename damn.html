@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rashmi Profile</title>
+
+    <style>
+        :root {
+            --bg1: #0f172a;
+            --bg2: #020617;
+            --accent: #3b82f6;
+            --accent2: #ec4899;
+            --accent3: #22c55e;
+            --text-main: #f9fafb;
+            --text-muted: #cbd5f5;
+            --border-soft: #475569;
+            --danger: #fb7185;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: var(--text-main);
+            background:
+                radial-gradient(circle at top left, rgba(59, 130, 246, 0.45), transparent 55%),
+                radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.4), transparent 55%),
+                radial-gradient(circle at center, #0f172a, #020617);
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 22px;
+            padding: 20px;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 64, 175, 0.9));
+            box-shadow:
+                0 18px 50px rgba(15, 23, 42, 0.85),
+                0 0 0 1px rgba(148, 163, 184, 0.25);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.18), transparent 55%),
+                radial-gradient(circle at 90% 100%, rgba(236, 72, 153, 0.22), transparent 55%);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* LOGIN CARD */
+        #loginCard {
+            display: block;
+        }
+
+        .login-title {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: var(--text-muted);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--text-main);
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
+            background: rgba(15, 23, 42, 1);
+        }
+
+        .login-btn {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .error-text {
+            font-size: 12px;
+            color: var(--danger);
+            margin-top: 6px;
+            min-height: 16px;
+        }
+
+        /* Buttons */
+        button {
+            flex: 1;
+            border-radius: 999px;
+            border: none;
+            padding: 10px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-bottom: 10px;
+            transition:
+                transform 0.12s ease,
+                box-shadow 0.18s ease,
+                opacity 0.12s ease,
+                background 0.2s ease;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        button.primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: white;
+            box-shadow: 0 10px 28px rgba(59, 130, 246, 0.6);
+        }
+
+        button.secondary {
+            background: linear-gradient(135deg, transparent, rgba(148, 163, 184, 0.2));
+            color: var(--text-main);
+            border: 1px solid rgba(148, 163, 184, 0.8);
+        }
+
+        button:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.9);
+            opacity: 0.98;
+        }
+
+        button:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow: none;
+            opacity: 0.9;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .logout {
+            font-size: 12px;
+            text-decoration: underline;
+            text-align: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* PROFILE CARD */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 78px;
+            height: 78px;
+            border-radius: 999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid rgba(251, 191, 36, 0.9);
+            box-shadow:
+                0 0 0 3px rgba(56, 189, 248, 0.8),
+                0 14px 30px rgba(15, 23, 42, 0.9);
+            background: radial-gradient(circle at top, var(--accent2), var(--accent3));
+        }
+
+        .avatar img {
+            width: 130%;
+            height: 150%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-info h1 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .profile-info p.main-line {
+            font-size: 14px;
+            color: #e5e7eb;
+            margin-bottom: 2px;
+        }
+
+        .profile-info p.sub-line {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .section {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .section:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .section h2 {
+            font-size: 15px;
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .section p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .chip-card {
+            margin-top: 8px;
+            padding: 9px 10px;
+            border-radius: 14px;
+            background: radial-gradient(circle at top left,
+                    rgba(59, 130, 246, 0.4),
+                    rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(148, 163, 184, 0.5);
+        }
+
+        .experience-item,
+        .edu-item {
+            margin-top: 8px;
+            padding: 9px 10px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,
+                    rgba(15, 23, 42, 0.95),
+                    rgba(30, 64, 175, 0.8));
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.9);
+        }
+
+        .experience-item h3,
+        .edu-item h3 {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .experience-item .company,
+        .edu-item .school {
+            font-size: 13px;
+            color: #e5e7eb;
+            margin-bottom: 2px;
+        }
+
+        .experience-item .meta,
+        .edu-item .meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .tag {
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            background: linear-gradient(135deg,
+                    rgba(59, 130, 246, 0.9),
+                    rgba(236, 72, 153, 0.9));
+            color: white;
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.7);
+            border: 1px solid rgba(248, 250, 252, 0.6);
+            cursor: default;
+            transition: transform 0.12s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+
+        .tag:hover {
+            transform: translateY(-1px) scale(1.05) rotate(-1deg);
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.95);
+            filter: brightness(1.1);
+        }
+
+        /* THANK YOU PAGE */
+        #thankYouCard {
+            text-align: center;
+        }
+
+        #thankYouCard h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        #thankYouCard p {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div class="card" id="loginCard">
+        <h2 class="login-title">Welcome 👋</h2>
+        <p class="subtitle">Login to view the colourful profile of Rashmi</p>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="rashmi" />
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="143" />
+        </div>
+
+        <button class="primary login-btn" id="loginBtn">Login</button>
+        <div class="error-text" id="loginError"></div>
+    </div>
+
+    <!-- PROFILE SCREEN -->
+    <div class="card" id="profileCard">
+        <div class="profile-header">
+            <div class="avatar">
+                <!-- put her actual photo file here; change rashmi.jpg if needed -->
+                <img src="shshs.png" alt="Rashmi M P">
+            </div>
+            <div class="profile-info">
+                <h1>Rashmi M P</h1>
+                <p class="main-line">STS Biotech Pvt Ltd</p>
+                <p class="sub-line">STS biotech pvt LTD · University of Mysore</p>
+                <p class="sub-line">Mysore, Karnataka, India</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>About</h2>
+            <div class="chip-card">
+                <p>Working as quality analyst since 2015, focused on biotech processes and product quality.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Experience</h2>
+
+            <div class="experience-item">
+                <h3>Techno Commercial Manager</h3>
+                <p class="company">STS biotech pvt LTD · Full-time</p>
+                <p class="meta">Apr 2022 – Present · 3 yrs 8 mos</p>
+                <p class="meta">Mysore, Karnataka, India</p>
+            </div>
+
+            <div class="experience-item">
+                <h3>Quality Control Analyst</h3>
+                <p class="company">Zeus biotech private limited · Full-time</p>
+                <p class="meta">Jan 2015 – Aug 2024 · 9 yrs 8 mos</p>
+                <p class="meta">Mysore, Karnataka, India</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Education</h2>
+            <div class="edu-item">
+                <h3>University of Mysore</h3>
+                <p class="school">2010 – 2013</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Skills</h2>
+            <div class="tags">
+                <span class="tag">Quality Analysis</span>
+                <span class="tag">Biotech</span>
+                <span class="tag">Team Work</span>
+                <span class="tag">English</span>
+            </div>
+        </div>
+
+        <div class="section" style="border-top:none; padding-top:12px;">
+            <div class="btn-row">
+                <button class="secondary" id="toggleContactBtn">Show Contact</button>
+                <button class="primary" id="finishBtn">Finish</button>
+            </div>
+
+            <div class="chip-card" id="contactBox" style="display:none; margin-top:8px;">
+                <p><strong>Email:</strong> rashmi@example.com</p>
+                <p><strong>LinkedIn:</strong> linkedin.com/in/rashmi</p>
+            </div>
+
+            <div class="logout" id="logoutBtn">Log out</div>
+        </div>
+    </div>
+
+    <!-- THANK YOU PAGE -->
+    <div class="card" id="thankYouCard">
+        <h1>Thank You ❤️</h1>
+        <p>Thanks for watching Rashmi’s colourful profile.<br>Have a wonderful day! 🌈</p>
+
+        <button class="primary" id="backToLoginBtn">Back to Login</button>
+    </div>
+
+    <script>
+        const loginCard = document.getElementById("loginCard");
+        const profileCard = document.getElementById("profileCard");
+        const thankYouCard = document.getElementById("thankYouCard");
+
+        const loginBtn = document.getElementById("loginBtn");
+        const usernameInput = document.getElementById("username");
+        const passwordInput = document.getElementById("password");
+        const loginError = document.getElementById("loginError");
+
+        const toggleBtn = document.getElementById("toggleContactBtn");
+        const contactBox = document.getElementById("contactBox");
+
+        const finishBtn = document.getElementById("finishBtn");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const backToLoginBtn = document.getElementById("backToLoginBtn");
+
+        // LOGIN
+        loginBtn.addEventListener("click", () => {
+            const u = usernameInput.value.trim().toLowerCase();
+            const p = passwordInput.value.trim();
+
+            if (u === "rashmi" && p === "143") {
+                loginError.textContent = "";
+                loginCard.style.display = "none";
+                profileCard.style.display = "block";
+            } else {
+                loginError.textContent = "Incorrect username or password!";
+            }
+        });
+
+        // SHOW / HIDE CONTACT
+        toggleBtn.addEventListener("click", () => {
+            if (contactBox.style.display === "none" || contactBox.style.display === "") {
+                contactBox.style.display = "block";
+                toggleBtn.textContent = "Hide Contact";
+            } else {
+                contactBox.style.display = "none";
+                toggleBtn.textContent = "Show Contact";
+            }
+        });
+
+        // FINISH → THANK YOU PAGE
+        finishBtn.addEventListener("click", () => {
+            profileCard.style.display = "none";
+            thankYouCard.style.display = "block";
+        });
+
+        // LOGOUT
+        logoutBtn.addEventListener("click", () => {
+            profileCard.style.display = "none";
+            thankYouCard.style.display = "none";
+            loginCard.style.display = "block";
+
+            usernameInput.value = "";
+            passwordInput.value = "";
+            contactBox.style.display = "none";
+            toggleBtn.textContent = "Show Contact";
+            loginError.textContent = "";
+        });
+
+        // BACK TO LOGIN FROM THANK YOU
+        backToLoginBtn.addEventListener("click", () => {
+            thankYouCard.style.display = "none";
+            loginCard.style.display = "block";
+            usernameInput.value = "";
+            passwordInput.value = "";
+            loginError.textContent = "";
+        });
+    </script>
+
+</body>
+
+</html>
